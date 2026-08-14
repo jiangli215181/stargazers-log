@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>杜甫七律 · 诗词世界杯</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', Roboto, sans-serif;
+            background: #1e1e2f;
+            color: #e8e4d8;
+            min-height: 100vh;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            max-width: 920px;
+            width: 100%;
+            background: #2a2a3e;
+            border-radius: 32px;
+            padding: 20px 16px 32px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            border: 1px solid #4a4a62;
+        }
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            text-align: center;
+            margin: 0 0 4px;
+            background: linear-gradient(135deg, #f5d77b, #e8b84c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .subhead {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #b8b0a0;
+            border-bottom: 1px solid #3d3d55;
+            padding-bottom: 16px;
+            margin-bottom: 18px;
+        }
+        .phase-badge {
+            background: #3b3b57;
+            border-radius: 40px;
+            padding: 6px 18px;
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #d4cebd;
+            letter-spacing: 0.5px;
+            margin-bottom: 14px;
+        }
+        .panel {
+            background: #222237;
+            border-radius: 20px;
+            padding: 16px 14px;
+            margin-bottom: 20px;
+            border: 1px solid #3c3c58;
+        }
+        .flex-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn {
+            background: #3d3d5c;
+            border: none;
+            color: #f0eadc;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 0 #1a1a2a;
+            border: 1px solid #5a5a7a;
+        }
+        .btn-primary {
+            background: #c9a84c;
+            border-color: #e5c86a;
+            color: #1e1e2a;
+            box-shadow: 0 4px 0 #8a6f2e;
+            font-weight: 600;
+        }
+        .btn-primary:hover { background: #dbb95a; transform: translateY(-2px); box-shadow: 0 6px 0 #8a6f2e; }
+        .btn-primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #8a6f2e; }
+        .btn-secondary { background: #4a4a6a; border-color: #6a6a8a; }
+        .btn-secondary:hover { background: #5a5a7a; }
+        .btn-success { background: #3d8c5a; border-color: #5aad7a; box-shadow: 0 4px 0 #1f4a2e; }
+        .btn-success:hover { background: #4a9c6a; }
+        .btn-danger { background: #8c3d4a; border-color: #ad5a6a; box-shadow: 0 4px 0 #4a1f2a; }
+        .btn-danger:hover { background: #9c4a5a; }
+        .btn-undo { background: #7a6a3a; border-color: #9a8a5a; box-shadow: 0 4px 0 #4a3a1a; }
+        .btn-undo:hover { background: #8a7a4a; }
+        .btn-undo:disabled { opacity: 0.4; transform: translateY(2px); box-shadow: 0 2px 0 #4a3a1a; cursor: not-allowed; }
+        .btn-next {
+            background: #3a7a5a;
+            border-color: #5a9a7a;
+            box-shadow: 0 4px 0 #1a4a2a;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 10px 32px;
+        }
+        .btn-next:hover { background: #4a8a6a; transform: translateY(-2px); box-shadow: 0 6px 0 #1a4a2a; }
+        .btn-next:active { transform: translateY(2px); box-shadow: 0 2px 0 #1a4a2a; }
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 10px;
+            margin-top: 6px;
+        }
+        .card-poem {
+            background: #2e2e48;
+            border-radius: 14px;
+            padding: 12px 10px;
+            border-left: 4px solid #c9a84c;
+            cursor: pointer;
+            transition: 0.15s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+        .card-poem:hover { background: #3a3a5a; transform: scale(1.01); }
+        .card-poem.selected { border-left-color: #6bc4a0; background: #2f4a3e; box-shadow: 0 0 0 2px #6bc4a0; }
+        .card-poem .title { font-weight: 600; color: #f5e6c4; font-size: 0.9rem; }
+        .group-box {
+            background: #1f1f33;
+            border-radius: 16px;
+            padding: 12px;
+            margin-bottom: 14px;
+            border: 1px solid #3f3f5b;
+        }
+        .group-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            color: #c9b482;
+            padding-bottom: 6px;
+            border-bottom: 1px dashed #3f3f5b;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        .rank-list { display: flex; flex-direction: column; gap: 4px; }
+        .rank-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #282842;
+            padding: 6px 10px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            cursor: grab;
+            user-select: none;
+        }
+        .rank-item:active { cursor: grabbing; }
+        .rank-item.dragging { opacity: 0.5; background: #3a3a5a; }
+        .rank-num { width: 24px; font-weight: 700; color: #b0a48a; }
+        .rank-name { flex: 1; }
+        .match-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            background: #252540;
+            padding: 10px 14px;
+            border-radius: 14px;
+            border-left: 3px solid #7a7a9a;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+        .match-row .vs { font-weight: 700; color: #c9a84c; margin: 0 6px; }
+        .match-row .winner { color: #6bc4a0; font-weight: 600; }
+        .match-row .match-status {
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+            background: #4a3a3a;
+            color: #e8b84c;
+        }
+        .match-row .match-status.done {
+            background: #2a4a3a;
+            color: #6bc4a0;
+        }
+        .match-row button {
+            background: #3d3d5c;
+            border: none;
+            color: #f0eadc;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+        .match-row button:hover { background: #5a5a7a; }
+        .match-row .match-idx {
+            color: #8880a0;
+            font-size: 0.7rem;
+            margin-right: 6px;
+        }
+        .progress-text { font-size: 0.85rem; color: #b8b0a0; text-align: center; padding: 6px 0; }
+        .mt-2 { margin-top: 12px; }
+        .text-center { text-align: center; }
+        .flex-between { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .tag {
+            background: #3a3a5a;
+            border-radius: 30px;
+            padding: 2px 14px;
+            font-size: 0.75rem;
+            color: #d4cebd;
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 20px;
+        }
+        .modal-box {
+            background: #2a2a42;
+            max-width: 600px;
+            width: 100%;
+            border-radius: 28px;
+            padding: 24px 20px;
+            border: 1px solid #5a5a7a;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .modal-box h2 { color: #f5d77b; margin-bottom: 10px; }
+        .modal-box .close-btn {
+            float: right;
+            background: none;
+            border: none;
+            color: #b8b0a0;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 12px 8px; }
+            .grid-4 { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+            .card-poem { padding: 8px; font-size: 0.75rem; }
+            h1 { font-size: 1.5rem; }
+        }
+        .scrollable { max-height: 400px; overflow-y: auto; }
+        .empty-state { color: #8880a0; text-align: center; padding: 30px 10px; }
+        .bracket-label {
+            background: #33334d;
+            border-radius: 30px;
+            padding: 2px 16px;
+            font-size: 0.75rem;
+            color: #c9b482;
+            display: inline-block;
+            margin: 6px 0 4px;
+        }
+        .bracket-label.current {
+            background: #c9a84c;
+            color: #1e1e2a;
+            font-weight: 600;
+        }
+        .champion-box {
+            background: linear-gradient(145deg, #3d3d5a, #2a2a42);
+            border: 2px solid #f5d77b;
+            border-radius: 30px;
+            padding: 20px;
+            text-align: center;
+            margin: 12px 0;
+        }
+        .champion-box .crown { font-size: 3rem; }
+        .undo-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .round-indicator {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #f5d77b;
+        }
+        .next-round-area {
+            text-align: center;
+            margin: 16px 0 8px;
+            padding: 12px;
+            background: #1f2f2a;
+            border-radius: 16px;
+            border: 1px solid #4a7a5a;
+        }
+        .next-round-area .hint {
+            font-size: 0.9rem;
+            color: #b8d0b0;
+            margin-bottom: 8px;
+        }
+        .next-round-area .warning {
+            color: #e8b84c;
+            font-size: 0.9rem;
+        }
+        .progress-stats {
+            text-align: center;
+            font-size: 0.9rem;
+            padding: 8px;
+            background: #1a1a2a;
+            border-radius: 12px;
+            margin: 8px 0;
+        }
+        .progress-stats .done { color: #6bc4a0; }
+        .progress-stats .remain { color: #e8b84c; }
+    </style>
+</head>
+<body>
+<div class="container" id="app">
+    <h1>⚽ 诗词世界杯</h1>
+    <div class="subhead">杜甫七律 · 149 首争霸</div>
+
+    <div class="flex-row" style="justify-content: space-between;">
+        <span class="phase-badge" id="phaseLabel">🏁 预选赛</span>
+        <span class="tag" id="counterDisplay">0 / 0</span>
+    </div>
+
+    <!-- 预选赛 -->
+    <div id="qualifyPanel" class="panel">
+        <div style="font-weight:500; margin-bottom:6px;">📋 预选赛 · 选择模式</div>
+        <div class="flex-row">
+            <button class="btn btn-primary" id="modeAuto">⚡ 直接使用精选64首</button>
+            <button class="btn btn-secondary" id="modeManual">✋ 手动筛选64首</button>
+        </div>
+        <div id="qualifyStatus" class="progress-text" style="margin-top:8px;">点击按钮开始预选赛</div>
+        <div id="manualArea" style="display:none; margin-top:10px;">
+            <div class="flex-row">
+                <span style="font-size:0.85rem;">已选 <span id="manualCount">0</span> / 64</span>
+                <button class="btn btn-success" id="confirmManual">✅ 确认晋级</button>
+                <button class="btn btn-danger" id="resetManual">↩️ 重置</button>
+            </div>
+            <div id="manualGrid" class="grid-4 scrollable" style="max-height:300px; margin-top:6px;"></div>
+        </div>
+    </div>
+
+    <!-- 小组赛 -->
+    <div id="groupPanel" class="panel" style="display:none;">
+        <div class="flex-between">
+            <span style="font-weight:500;">📊 小组赛 · 16组</span>
+            <span class="tag" id="groupProgress">0 / 16 组完成</span>
+        </div>
+        <div id="groupContainer"></div>
+        <div class="text-center mt-2">
+            <button class="btn btn-primary" id="confirmGroups">✅ 确认小组排名，进入淘汰赛</button>
+        </div>
+    </div>
+
+    <!-- 淘汰赛 -->
+    <div id="knockoutPanel" class="panel" style="display:none;">
+        <div style="font-weight:500; margin-bottom:6px;">🏆 淘汰赛</div>
+        <div class="undo-area">
+            <span class="tag" id="undoStatus">可撤销 0 步</span>
+            <button class="btn btn-undo" id="undoBtn" disabled>↩️ 撤销上一步</button>
+        </div>
+        <div class="round-indicator" id="roundIndicator">当前：32强</div>
+        <div id="knockoutContainer"></div>
+        <div id="championArea" style="display:none;" class="champion-box">
+            <div class="crown">👑</div>
+            <div style="font-size:1.6rem; font-weight:700;" id="championName">—</div>
+            <div style="color:#b8b0a0;">🏅 总冠军</div>
+            <button class="btn btn-secondary mt-2" id="resetAll">🔄 重新开始</button>
+        </div>
+    </div>
+
+    <!-- 诗作详情弹窗 -->
+    <div id="poemModal" class="modal-overlay" style="display:none;">
+        <div class="modal-box">
+            <button class="close-btn" id="closeModal">✕</button>
+            <h2 id="modalTitle">诗题</h2>
+            <div style="margin-top:12px; white-space:pre-wrap; line-height:1.7; font-size:0.95rem;" id="modalBody"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+// --------------------------------------------------------------
+// 数据：149首杜甫七律（无年份）
+// --------------------------------------------------------------
+const POEMS_RAW = [
+{id:1,title:"送郑十八虔贬台州司户，伤其临老陷贼之故，阙为面别，情见于诗",body:"郑公樗散鬓成丝，酒后常称老画师。万里伤心严谴日，百年垂死中兴时。苍惶已就长途往，邂逅无端出饯迟。便与先生应永诀，九重泉路尽交期。"},
+{id:2,title:"九日蓝田崔氏庄",body:"老去悲秋强自宽，兴来今日尽君欢。羞将短发还吹帽，笑倩旁人为正冠。蓝水远从千涧落，玉山高并两峰寒。明年此会知谁健，醉把茱萸子细看。"},
+{id:3,title:"曲江二首·其一",body:"一片花飞减却春，风飘万点正愁人。且看欲尽花经眼，莫厌伤多酒入唇。江上小堂巢翡翠，苑边高冢卧麒麟。细推物理须行乐，何用浮荣绊此身。"},
+{id:4,title:"曲江二首·其二",body:"朝回日日典春衣，每向江头尽醉归。酒债寻常行处有，人生七十古来稀。穿花蛱蝶深深见，点水蜻蜓款款飞。传语风光共流转，暂时相赏莫相违。"},
+{id:5,title:"曲江对雨",body:"城上春云覆苑墙，江亭晚色静年芳。林花著雨燕脂湿，水荇牵风翠带长。龙武新军深驻辇，芙蓉别殿谩焚香。何时诏此金钱会，暂醉佳人锦瑟旁。"},
+{id:6,title:"奉和贾至舍人早朝大明宫",body:"五夜漏声催晓箭，九重春色醉仙桃。旌旗日暖龙蛇动，宫殿风微燕雀高。朝罢香烟携满袖，诗成珠玉在挥毫。欲知世掌丝纶美，池上于今有凤毛。"},
+{id:7,title:"题省中院壁",body:"掖垣竹埤梧十寻，洞门对霤常阴阴。落花游丝白日静，鸣鸠乳燕青春深。腐儒衰晚谬通籍，退食迟回违寸心。衮职曾无一字补，许身愧比双南金。"},
+{id:8,title:"题郑县亭子",body:"郑县亭子涧之滨，户牖凭高发兴新。云断岳莲临大路，天晴宫柳暗长春。巢边野雀群欺燕，花底山蜂远趁人。更欲题诗满青竹，晚来幽独恐伤神。"},
+{id:9,title:"望岳",body:"西岳崚嶒竦处尊，诸峰罗立如儿孙。安得仙人九节杖，拄到玉女洗头盆。车箱入谷无归路，箭栝通天有一门。稍待西风凉冷后，高寻白帝问真源。"},
+{id:10,title:"蜀相",body:"丞相祠堂何处寻，锦官城外柏森森。映阶碧草自春色，隔叶黄鹂空好音。三顾频烦天下计，两朝开济老臣心。出师未捷身先死，长使英雄泪满襟。"},
+{id:11,title:"卜居",body:"浣花溪水水西头，主人为卜林塘幽。已知出郭少尘事，更有澄江销客愁。无数蜻蜓齐上下，一双鸂鶒对沈浮。东行万里堪乘兴，须向山阴入小舟。"},
+{id:12,title:"宾至",body:"幽栖地僻经过少，老病人扶再拜难。岂有文章惊海内，漫劳车马驻江干。竟日淹留佳客坐，百年粗粝腐儒餐。不嫌野外无供给，乘兴还来看药栏。"},
+{id:13,title:"狂夫",body:"万里桥西一草堂，百花潭水即沧浪。风含翠筱娟娟静，雨裛红蕖冉冉香。厚禄故人书断绝，恒饥稚子色凄凉。欲填沟壑唯疏放，自笑狂夫老更狂。"},
+{id:14,title:"堂成",body:"背郭堂成荫白茅，缘江路熟俯青郊。桤林碍日吟风叶，笼竹和烟滴露梢。暂止飞乌将数子，频来语燕定新巢。旁人错比扬雄宅，懒惰无心作解嘲。"},
+{id:15,title:"江村",body:"清江一曲抱村流，长夏江村事事幽。自去自来堂上燕，相亲相近水中鸥。老妻画纸为棋局，稚子敲针作钓钩。多病所须唯药物，微躯此外更何求。"},
+{id:16,title:"野老",body:"野老篱边江岸回，柴门不正逐江开。渔人网集澄潭下，贾客船随返照来。长路关心悲剑阁，片云何意傍琴台。王师未报收东郡，城阙秋生画角哀。"},
+{id:17,title:"南邻",body:"锦里先生乌角巾，园收芋栗未全贫。惯看宾客儿童喜，得食阶除鸟雀驯。秋水才深四五尺，野航恰受两三人。白沙翠竹江村暮，相送柴门月色新。"},
+{id:18,title:"恨别",body:"洛城一别四千里，胡骑长驱五六年。草木变衰行剑外，兵戈阻绝老江边。思家步月清宵立，忆弟看云白日眠。闻道河阳近乘胜，司徒急为破幽燕。"},
+{id:19,title:"和裴迪登蜀州东亭送客逢早梅相忆见寄",body:"东阁官梅动诗兴，还如何逊在扬州。此时对雪遥相忆，送客逢春可自由。幸不折来伤岁暮，若为看去乱乡愁。江边一树垂垂发，朝夕催人自白头。"},
+{id:20,title:"客至",body:"舍南舍北皆春水，但见群鸥日日来。花径不曾缘客扫，蓬门今始为君开。盘飧市远无兼味，樽酒家贫只旧醅。肯与邻翁相对饮，隔篱呼取尽馀杯。"},
+{id:21,title:"江上值水如海势聊短述",body:"为人性僻耽佳句，语不惊人死不休。老去诗篇浑漫与，春来花鸟莫深愁。新添水槛供垂钓，故著浮槎替入舟。焉得思如陶谢手，令渠述作与同游。"},
+{id:22,title:"送韩十四江东觐省",body:"兵戈不见老莱衣，叹息人间万事非。我已无家寻弟妹，君今何处访庭闱。黄牛峡静滩声转，白马江寒树影稀。此别应须各努力，故乡犹恐未同归。"},
+{id:23,title:"进艇",body:"南京久客耕南亩，北望伤神坐北窗。昼引老妻乘小艇，晴看稚子浴清江。俱飞蛱蝶元相逐，并蒂芙蓉本自双。茗饮蔗浆携所有，瓷罂无谢玉为缸。"},
+{id:24,title:"所思",body:"苦忆荆州醉司马，谪官樽酒定常开。九江日落醒何处，一柱观头眠几回。可怜怀抱向人尽，欲问平安无使来。故凭锦水将双泪，好过瞿塘滟滪堆。"},
+{id:25,title:"野人送朱樱",body:"西蜀樱桃也自红，野人相赠满筠笼。数回细写愁仍破，万颗匀圆讶许同。忆昨赐沾门下省，退朝擎出大明宫。金盘玉箸无消息，此日尝新任转蓬。"},
+{id:26,title:"野望",body:"西山白雪三城戍，南浦清江万里桥。海内风尘诸弟隔，天涯涕泪一身遥。唯将迟暮供多病，未有涓埃答圣朝。跨马出郊时极目，不堪人事日萧条。"},
+{id:27,title:"闻官军收河南河北",body:"剑外忽传收蓟北，初闻涕泪满衣裳。却看妻子愁何在，漫卷诗书喜欲狂。白日放歌须纵酒，青春作伴好还乡。即从巴峡穿巫峡，便下襄阳向洛阳。"},
+{id:28,title:"送路六侍御入朝",body:"童稚情亲四十年，中间消息两茫然。更为后会知何地，忽漫相逢是别筵。不分桃花红胜锦，生憎柳絮白于绵。剑南春色还无赖，触忤愁人到酒边。"},
+{id:29,title:"涪城县香积寺官阁",body:"寺下春江深不流，山腰官阁迥添愁。含风翠壁孤云细，背日丹枫万木稠。小院回廊春寂寂，浴凫飞鹭晚悠悠。诸天合在藤萝外，昏黑应须到上头。"},
+{id:30,title:"九日",body:"去年登高郪县北，今日重在涪江滨。苦遭白发不相放，羞见黄花无数新。世乱郁郁久为客，路难悠悠常傍人。酒阑却忆十年事，肠断骊山清路尘。"},
+{id:31,title:"题桃树",body:"小径升堂旧不斜，五株桃树亦从遮。高秋总馈贫人实，来岁还舒满眼花。帘户每宜通乳燕，儿童莫信打慈鸦。寡妻群盗非今日，天下车书正一家。"},
+{id:32,title:"至后",body:"冬至至后日初长，远在剑南思洛阳。青袍白马有何意，金谷铜驼非故乡。梅花欲开不自觉，棣萼一别永相望。愁极本凭诗遣兴，诗成吟咏转凄凉。"},
+{id:33,title:"奉寄高常侍",body:"汶上相逢年颇多，飞腾无那故人何。总戎楚蜀应全未，方驾曹刘不啻过。今日朝廷须汲黯，中原将帅忆廉颇。天涯春色催迟暮，别泪遥添锦水波。"},
+{id:34,title:"将赴成都草堂途中有作先寄严郑公五首·其四",body:"常苦沙崩损药栏，也从江槛落风湍。新松恨不高千尺，恶竹应须斩万竿。生理只凭黄阁老，衰颜欲付紫金丹。三年奔走空皮骨，信有人间行路难。"},
+{id:35,title:"将赴成都草堂途中有作先寄严郑公五首·其五",body:"锦官城西生事微，乌皮几在还思归。昔去为忧乱兵入，今来已恐邻人非。侧身天地更怀古，回首风尘甘息机。共说总戎云鸟阵，不妨游子芰荷衣。"},
+{id:36,title:"登楼",body:"花近高楼伤客心，万方多难此登临。锦江春色来天地，玉垒浮云变古今。北极朝廷终不改，西山寇盗莫相侵。可怜后主还祠庙，日暮聊为梁甫吟。"},
+{id:37,title:"宿府",body:"清秋幕府井梧寒，独宿江城蜡炬残。永夜角声悲自语，中天月色好谁看。风尘荏苒音书绝，关塞萧条行路难。已忍伶俜十年事，强移栖息一枝安。"},
+{id:38,title:"阁夜",body:"岁暮阴阳催短景，天涯霜雪霁寒宵。五更鼓角声悲壮，三峡星河影动摇。野哭千家闻战伐，夷歌数处起渔樵。卧龙跃马终黄土，人事音书漫寂寥。"},
+{id:39,title:"黄草",body:"黄草峡西船不归，赤甲山下行人稀。秦中驿使无消息，蜀道兵戈有是非。万里秋风吹锦水，谁家别泪湿罗衣。莫愁剑阁终堪据，闻道松州已被围。"},
+{id:40,title:"白帝城最高楼",body:"城尖径昃旌旆愁，独立缥缈之飞楼。峡坼云霾龙虎卧，江清日抱鼋鼍游。扶桑西枝对断石，弱水东影随长流。杖藜叹世者谁子，泣血迸空回白头。"},
+{id:41,title:"吹笛",body:"吹笛秋山风月清，谁家巧作断肠声。风飘律吕相和切，月傍关山几处明。胡骑中宵堪北走，武陵一曲想南征。故园杨柳今摇落，何得愁中曲尽生。"},
+{id:42,title:"示獠奴阿段",body:"山木苍苍落日曛，竹竿袅袅细泉分。郡人入夜争馀沥，竖子寻源独不闻。病渴三更回白首，传声一注湿青云。曾惊陶侃胡奴异，怪尔常穿虎豹群。"},
+{id:43,title:"白帝",body:"白帝城中云出门，白帝城下雨翻盆。高江急峡雷霆斗，翠木苍藤日月昏。戎马不如归马逸，千家今有百家存。哀哀寡妇诛求尽，恸哭秋原何处村。"},
+{id:44,title:"秋兴八首·其一",body:"玉露凋伤枫树林，巫山巫峡气萧森。江间波浪兼天涌，塞上风云接地阴。丛菊两开他日泪，孤舟一系故园心。寒衣处处催刀尺，白帝城高急暮砧。"},
+{id:45,title:"秋兴八首·其二",body:"夔府孤城落日斜，每依北斗望京华。听猿实下三声泪，奉使虚随八月查。画省香炉违伏枕，山楼粉堞隐悲笳。请看石上藤萝月，已映洲前芦荻花。"},
+{id:46,title:"秋兴八首·其三",body:"千家山郭静朝晖，日日江楼坐翠微。信宿渔人还汎汎，清秋燕子故飞飞。匡衡抗疏功名薄，刘向传经心事违。同学少年多不贱，五陵衣马自轻肥。"},
+{id:47,title:"秋兴八首·其四",body:"闻道长安似弈棋，百年世事不胜悲。王侯第宅皆新主，文武衣冠异昔时。直北关山金鼓振，征西车马羽书驰。鱼龙寂寞秋江冷，故国平居有所思。"},
+{id:48,title:"秋兴八首·其五",body:"蓬莱宫阙对南山，承露金茎霄汉间。西望瑶池降王母，东来紫气满函关。云移雉尾开宫扇，日绕龙鳞识圣颜。一卧沧江惊岁晚，几回青琐点朝班。"},
+{id:49,title:"秋兴八首·其六",body:"瞿唐峡口曲江头，万里风烟接素秋。花萼夹城通御气，芙蓉小苑入边愁。朱帘绣柱围黄鹄，锦缆牙樯起白鸥。回首可怜歌舞地，秦中自古帝王州。"},
+{id:50,title:"秋兴八首·其七",body:"昆明池水汉时功，武帝旌旗在眼中。织女机丝虚夜月，石鲸鳞甲动秋风。波漂菰米沈云黑，露冷莲房坠粉红。关塞极天唯鸟道，江湖满地一渔翁。"},
+{id:51,title:"秋兴八首·其八",body:"昆吾御宿自逶迤，紫阁峰阴入渼陂。香稻啄馀鹦鹉粒，碧梧栖老凤皇枝。佳人拾翠春相问，仙侣同舟晚更移。䌽笔昔曾干气象，白头吟望苦低垂。"},
+{id:52,title:"咏怀古迹五首·其一",body:"支离东北风尘际，漂泊西南天地间。三峡楼台淹日月，五溪衣服共云山。羯胡事主终无赖，词客哀时且未还。庾信平生最萧瑟，暮年诗赋动江关。"},
+{id:53,title:"咏怀古迹五首·其二",body:"摇落深知宋玉悲，风流儒雅亦吾师。怅望千秋一洒泪，萧条异代不同时。江山故宅空文藻，云雨荒台岂梦思。最是楚宫俱泯灭，舟人指点到今疑。"},
+{id:54,title:"咏怀古迹五首·其三",body:"群山万壑赴荆门，生长明妃尚有村。一去紫台连朔漠，独留青冢向黄昏。画图省识春风面，环佩空归夜月魂。千载琵琶作胡语，分明怨恨曲中论。"},
+{id:55,title:"咏怀古迹五首·其四",body:"蜀主窥吴幸三峡，崩年亦在永安宫。翠华想像空山里，玉殿虚无野寺中。古庙杉松巢水鹤，岁时伏腊走村翁。武侯祠屋常邻近，一体君臣祭祀同。"},
+{id:56,title:"咏怀古迹五首·其五",body:"诸葛大名垂宇宙，宗臣遗像肃清高。三分割据纡筹策，万古云霄一羽毛。伯仲之间见伊吕，指挥若定失萧曹。运移汉祚终难复，志决身歼军务劳。"},
+{id:57,title:"诸将五首·其一",body:"汉朝陵墓对南山，胡虏千秋尚入关。昨日玉鱼蒙葬地，早时金碗出人间。见愁汗马西戎逼，曾闪朱旗北斗殷。多少材官守泾渭，将军且莫破愁颜。"},
+{id:58,title:"诸将五首·其二",body:"韩公本意筑三城，拟绝天骄拔汉旌。岂谓尽烦回纥马，翻然远救朔方兵。胡来不觉潼关隘，龙起犹闻晋水清。独使至尊忧社稷，诸君何以答升平。"},
+{id:59,title:"诸将五首·其三",body:"洛阳宫殿化为烽，休道秦关百二重。沧海未全归禹贡，蓟门何处尽尧封。朝廷衮职虽多预，天下军储不自供。稍喜临边王相国，肯销金甲事春农。"},
+{id:60,title:"诸将五首·其四",body:"回首扶桑铜柱标，冥冥氛祲未全销。越裳翡翠无消息，南海明珠久寂寥。殊锡曾为大司马，总戎皆插侍中貂。炎风朔雪天王地，只在忠臣翊圣朝。"},
+{id:61,title:"诸将五首·其五",body:"锦江春色逐人来，巫峡清秋万壑哀。正忆往时严仆射，共迎中使望乡台。主恩前后三持节，军令分明数举杯。西蜀地形天下险，安危须仗出群材。"},
+{id:62,title:"夜",body:"露下天高秋气清，空山独夜旅魂惊。疏灯自照孤帆宿，新月犹悬双杵鸣。南菊再逢人卧病，北书不至雁无情。步檐倚杖看牛斗，银汉遥应接凤城。"},
+{id:63,title:"返照",body:"楚王宫北正黄昏，白帝城西过雨痕。返照入江翻石壁，归云拥树失山村。衰年肺病唯高枕，绝塞愁时早闭门。不可久留豺虎乱，南方实有未招魂。"},
+{id:64,title:"览物",body:"曾为掾吏趋三辅，忆在潼关诗兴多。巫峡忽如瞻华岳，蜀江犹似见黄河。舟中得病移衾枕，洞口经春长薜萝。形胜有馀风土恶，几时回首一高歌。"},
+{id:65,title:"九日",body:"重阳独酌杯中酒，抱病起登江上台。竹叶于人既无分，菊花从此不须开。殊方日落玄猿哭，旧国霜前白雁来。弟妹萧条各何往，干戈衰谢两相催。"},
+{id:66,title:"滟滪",body:"滟滪既没孤根深，西来水多愁太阴。江天漠漠鸟双去，风雨时时龙一吟。舟人渔子歌回首，估客胡商泪满襟。寄语舟航恶年少，休翻盐井掷黄金。"},
+{id:67,title:"冬至",body:"年年至日长为客，忽忽穷愁泥杀人。江上形容吾独老，天涯风俗自相亲。杖藜雪后临丹壑，鸣玉朝来散紫宸。心折此时无一寸，路迷何处见三秦。"},
+{id:68,title:"小至",body:"天时人事日相催，冬至阳生春又来。刺绣五纹添弱线，吹葭六琯动浮灰。岸容待腊将舒柳，山意冲寒欲放梅。云物不殊乡国异，教儿且覆掌中杯。"},
+{id:69,title:"登高",body:"风急天高猿啸哀，渚清沙白鸟飞回。无边落木萧萧下，不尽长江滚滚来。万里悲秋常作客，百年多病独登台。艰难苦恨繁霜鬓，潦倒新停浊酒杯。"},
+{id:70,title:"立春",body:"春日春盘细生菜，忽忆两京梅发时。盘出高门行白玉，菜传纤手送青丝。巫峡寒江那对眼，杜陵远客不胜悲。此身未知归定处，呼儿觅纸一题诗。"},
+{id:71,title:"即事",body:"暮春三月巫峡长，皛皛行云浮日光。雷声忽送千峰雨，花气浑如百和香。黄莺过水翻回去，燕子衔泥湿不妨。飞阁卷帘图画里，虚无只少对潇湘。"},
+{id:72,title:"又呈吴郎",body:"堂前扑枣任西邻，无食无儿一妇人。不为困穷宁有此，只缘恐惧转须亲。即防远客虽多事，便插疏篱却甚真。已诉徵求贫到骨，正思戎马泪盈巾。"},
+{id:73,title:"遣闷戏呈路十九曹长",body:"江浦雷声喧昨夜，春城雨色动微寒。黄鹂并坐交愁湿，白鹭群飞大剧乾。晚节渐于诗律细，谁家数去酒杯宽。惟君最爱清狂客，百遍过看意未阑。"},
+{id:74,title:"见萤火",body:"巫山秋夜萤火飞，帘疏巧入坐人衣。忽惊屋里琴书冷，复乱檐边星宿稀。却绕井阑添个个，偶经花蕊弄辉辉。苍江白发愁看汝，来岁如今归未归。"},
+{id:75,title:"暮春",body:"卧病拥塞在峡中，潇湘洞庭虚映空。楚天不断四时雨，巫峡常吹千里风。沙上草阁柳新暗，城边野池莲欲红。暮春鸳鹭立洲渚，挟子翻飞还一丛。"},
+{id:76,title:"愁",body:"江草日日唤愁生，巫峡泠泠非世情。盘涡鹭浴底心性，独树花发自分明。十年戎马暗万国，异域宾客老孤城。渭水秦山得见否，人经罢病虎纵横。"},
+{id:77,title:"将赴荆南寄别李剑州",body:"使君高义驱今古，寥落三年坐剑州。但见文翁能化俗，焉知李广未封侯。路经滟滪双蓬鬓，天入沧浪一钓舟。戎马相逢更何日，春风回首仲宣楼。"},
+{id:78,title:"暮归",body:"霜黄碧梧白鹤栖，城上击柝复乌啼。客子入门月皎皎，谁家捣练风凄凄。南渡桂水阙舟楫，北归秦川多鼓鞞。年过半百不称意，明日看云还杖藜。"},
+{id:79,title:"公安送韦二少府匡赞",body:"逍遥公后世多贤，送尔维舟惜此筵。念我能书数字至，将诗不必万人传。时危兵甲黄尘里，日短江湖白发前。古往今来皆涕泪，断肠分手各风烟。"},
+{id:80,title:"燕子来舟中作",body:"湖南为客动经春，燕子衔泥两度新。旧入故园常识主，如今社日远看人。可怜处处巢居室，何异飘飘托此身。暂语船樯还起去，穿花贴水益沾巾。"},
+{id:81,title:"小寒食舟中作",body:"佳辰强饮食犹寒，隐几萧条带鹖冠。春水船如天上坐，老年花似雾中看。娟娟戏蝶过闲幔，片片轻鸥下急湍。云白山青万馀里，愁看直北是长安。"},
+// 下编 68首 (82-149)
+{id:82,title:"题张氏隐居二首·其一",body:"春山无伴独相求，伐木丁丁山更幽。涧道馀寒历冰雪，石门斜日到林丘。不贪夜识金银气，远害朝看麋鹿游。乘兴杳然迷出处，对君疑是泛虚舟。"},
+{id:83,title:"郑驸马宅宴洞中",body:"主家阴洞细烟雾，留客夏簟青琅玕。春酒杯浓琥珀薄，冰浆碗碧玛瑙寒。误疑茅堂过江麓，已入风磴霾云端。自是秦楼压郑谷，时闻杂佩声珊珊。"},
+{id:84,title:"城西陂泛舟",body:"青蛾皓齿在楼船，横笛短箫悲远天。春风自信牙樯动，迟日徐看锦缆牵。鱼吹细浪摇歌扇，燕蹴飞花落舞筵。不有小舟能荡桨，百壶那送酒如泉。"},
+{id:85,title:"赠田九判官",body:"崆峒使节上青霄，河陇降王款圣朝。宛马总肥春苜蓿，将军只数汉嫖姚。陈留阮瑀谁争长，京兆田郎早见招。麾下赖君才并入，独能无意向渔樵。"},
+{id:86,title:"赠献纳使起居田舍人",body:"献纳司存雨露边，地分清切任才贤。舍人退食收封事，宫女开函近御筵。晓漏追趋青琐闼，晴窗点检白云篇。扬雄更有河东赋，唯待吹嘘送上天。"},
+{id:87,title:"腊日",body:"腊日常年暖尚遥，今年腊日冻全消。侵陵雪色还萱草，漏泄春光有柳条。纵酒欲谋良夜醉，还家初散紫宸朝。口脂面药随恩泽，翠管银罂下九霄。"},
+{id:88,title:"紫宸殿退朝口号",body:"户外昭容紫袖垂，双瞻御座引朝仪。香飘合殿春风转，花覆千官淑景移。昼漏希闻高阁报，天颜有喜近臣知。宫中每出归东省，会送夔龙集凤池。"},
+{id:89,title:"曲江对酒",body:"苑外江头坐不归，水精春殿转霏微。桃花细逐杨花落，黄鸟时兼白鸟飞。纵饮久判人共弃，懒朝真与世相违。吏情更觉沧洲远，老大悲伤未拂衣。"},
+{id:90,title:"宣政殿退朝晚出左掖",body:"天门日射黄金榜，春殿晴熏赤羽旗。宫草微微承委佩，炉烟细细驻游丝。云近蓬莱常五色，雪残鳷鹊亦多时。侍臣缓步归青琐，退食从容出每迟。"},
+{id:91,title:"曲江陪郑八丈南史饮",body:"雀啄江头杨柳花，鵁鶄鸂鶒满晴沙。自知白发非春事，且尽芳尊恋物华。近侍即今难浪迹，此身那得更无家。丈人才力犹强健，岂傍青门学种瓜。"},
+{id:92,title:"因许八奉寄江宁旻上人",body:"不见旻公三十年，对书寄与泪潺湲。旧来好事今能否，老去新诗谁与传。棋局动随寻涧竹，袈裟忆上泛湖船。闻君话我为官在，头白昏昏只醉眠。"},
+{id:93,title:"至日遣兴奉寄北省旧阁老两院故人二首·其一",body:"去岁兹辰捧御床，五更三点入鹓行。欲知趋走伤心地，正想氛氲满眼香。无路从容陪语笑，有时颠倒著衣裳。何人错忆穷愁日，日日愁随一线长。"},
+{id:94,title:"至日遣兴奉寄北省旧阁老两院故人二首·其二",body:"忆昨逍遥供奉班，去年今日侍龙颜。麒麟不动炉烟上，孔雀徐开扇影还。玉几由来天北极，朱衣只在殿中间。孤城此日堪肠断，愁对寒云雪满山。"},
+{id:95,title:"崔氏东山草堂",body:"爱汝玉山草堂静，高秋爽气相鲜新。有时自发钟磬响，落日更见渔樵人。盘剥白鸦谷口栗，饭煮青泥坊底芹。何为西庄王给事，柴门空闭锁松筠。"},
+{id:96,title:"暮登四安寺钟楼寄裴十",body:"暮倚高楼对雪峰，僧来不语自鸣钟。孤城返照红将敛，近市浮烟翠且重。多病独愁常阒寂，故人相见未从容。知君苦思缘诗瘦，大向交游万事慵。"},
+{id:97,title:"寄杜位",body:"近闻宽法离新州，想见怀归尚百忧。逐客虽皆万里去，悲君已是十年流。干戈况复尘随眼，鬓发还应雪满头。玉垒题书心绪乱，何时更得曲江游。"},
+{id:98,title:"王十七侍御抡许携酒至草堂奉寄此诗便请邀高三十五使君同到",body:"老夫卧稳朝慵起，白屋寒多暖始开。江鹳巧当幽径浴，邻鸡还过短墙来。绣衣屡许携家酝，皂盖能忘折野梅。戏假霜威促山简，须成一醉习池回。"},
+{id:99,title:"陪李七司马皂江上观造竹桥即日成往来之人免冬寒入水聊题短作简李公二首·其一",body:"伐竹为桥结构同，褰裳不涉往来通。天寒白鹤归华表，日落青龙见水中。顾我老非题柱客，知君才是济川功。合观却笑千年事，驱石何时到海东。"},
+{id:100,title:"严中丞枉驾见过",body:"元戎小队出郊坰，问柳寻花到野亭。川合东西瞻使节，地分南北任流萍。扁舟不独如张翰，皂帽还应似管宁。寂寞江天云雾里，何人道有少微星。"},
+{id:101,title:"奉酬严公寄题野亭之作",body:"拾遗曾奏数行书，懒性从来水竹居。奉引滥骑沙苑马，幽栖真钓锦江鱼。谢安不倦登临费，阮籍焉知礼法疏。枉沐旌麾出城府，草茅无径欲教锄。"},
+{id:102,title:"严公仲夏枉驾草堂兼携酒馔",body:"竹里行厨洗玉盘，花边立马簇金鞍。非关使者徵求急，自识将军礼数宽。百年地僻柴门迥，五月江深草阁寒。看弄渔舟移白日，老农何有罄交欢。"},
+{id:103,title:"秋尽",body:"秋尽东行且未回，茅斋寄在少城隈。篱边老却陶潜菊，江上徒逢袁绍杯。雪岭独看西日落，剑门犹阻北人来。不辞万里长为客，怀抱何时得好开。"},
+{id:104,title:"野望",body:"金华山北涪水西，仲冬风日始凄凄。山连越巂蟠三蜀，水散巴渝下五溪。独鹤不知何事舞，饥乌似欲向人啼。射洪春酒寒仍绿，目极伤神谁为携。"},
+{id:105,title:"送王十五判官扶侍还黔中",body:"大家东征逐子回，风生洲渚锦帆开。青青竹笋迎船出，白白江鱼入馔来。离别不堪无限意，艰危深仗济时才。黔阳信使应稀少，莫怪频烦劝酒杯。"},
+{id:106,title:"章梓州橘亭饯成都窦少尹",body:"秋日野亭千橘香，玉盘锦席高云凉。主人送客何所作，行酒赋诗殊未央。衰老应为难离别，贤声此去有辉光。预传籍籍新京尹，青史无劳数赵张。"},
+{id:107,title:"奉待严大夫",body:"殊方又喜故人来，重镇还须济世才。常怪偏裨终日待，不知旌节隔年回。欲辞巴徼啼莺合，远下旌门去鹢催。身老时危思会面，一生襟抱向谁开。"},
+{id:108,title:"奉寄章十侍御",body:"淮海维扬一俊人，金章紫绶照青春。指麾能事回天地，训练强兵动鬼神。湘西不得归关羽，河内犹宜借寇恂。朝觐从容问幽仄，勿云江汉有垂纶。"},
+{id:109,title:"奉寄别马巴州",body:"勋业终归马伏波，功曹非复汉萧何。扁舟系缆沙边久，南国浮云水上多。独把鱼竿终远去，难随鸟翼一相过。知君未爱春湖色，兴在骊驹白玉珂。"},
+{id:110,title:"滕王亭子",body:"君王台榭枕巴山，万丈丹梯尚可攀。春日莺啼脩竹里，仙家犬吠白云间。清江锦石伤心丽，嫩蕊浓花满目班。人到于今歌出牧，来游此地不知还。"},
+{id:111,title:"玉台观",body:"中天积翠玉台遥，上帝高居绛节朝。遂有冯夷来击鼓，始知嬴女善吹箫。江光隐见鼋鼍窟，石势参差乌鹊桥。更肯红颜生羽翼，便应黄发老渔樵。"},
+{id:112,title:"将赴成都草堂途中有作先寄严郑公五首·其一",body:"得归茅屋赴成都，直为文翁再剖符。但使闾阎还揖让，敢论松竹久荒芜。鱼知丙穴由来美，酒忆郫筒不用酤。五马旧曾谙小径，几回书札待潜夫。"},
+{id:113,title:"将赴成都草堂途中有作先寄严郑公五首·其二",body:"处处青江带白蘋，故园犹得见残春。雪山斥候无兵马，锦里逢迎有主人。休怪儿童延俗客，不教鹅鸭恼比邻。习池未觉风流尽，况复荆州赏更新。"},
+{id:114,title:"将赴成都草堂途中有作先寄严郑公五首·其三",body:"竹寒沙碧浣花溪，菱刺藤梢咫尺迷。过客径须愁出入，居人不自解东西。书签药裹封蛛网，野店山桥送马蹄。岂藉荒庭春草色，先判一饮醉如泥。"},
+{id:115,title:"院中晚晴怀西郭茅舍",body:"幕府秋风日夜清，澹云疏雨过高城。叶心朱实看时落，阶面青苔先自生。复有楼台衔暮景，不劳钟鼓报新晴。浣花溪里花饶笑，肯信吾兼吏隐名。"},
+{id:116,title:"拨闷",body:"闻道云安曲米春，才倾一盏即醺人。乘舟取醉非难事，下峡消愁定几巡。长年三老遥怜汝，棙柁开头捷有神。已办青钱防雇直，当令美味入吾唇。"},
+{id:117,title:"十二月一日三首·其一",body:"今朝腊月春意动，云安县前江可怜。一声何处送书雁，百丈谁家上水船。未将梅蕊惊愁眼，要取楸花媚远天。明光起草人所羡，肺病几时朝日边。"},
+{id:118,title:"十二月一日三首·其二",body:"寒轻市上山烟碧，日满楼前江雾黄。负盐出井此溪女，打鼓发船何郡郎。新亭举目风景切，茂陵著书消渴长。春花不愁不烂漫，楚客唯听棹相将。"},
+{id:119,title:"十二月一日三首·其三",body:"即看燕子入山扉，岂有黄鹂历翠微。短短桃花临水岸，轻轻柳絮点人衣。春来准拟开怀久，老去亲知见面稀。他日一杯难强进，重嗟筋力故山违。"},
+{id:120,title:"寄常徵君",body:"白水青山空复春，徵君晚节傍风尘。楚妃堂上色殊众，海鹤阶前鸣向人。万事纠纷犹绝粒，一官羁绊实藏身。开州入夏知凉冷，不似云安毒热新。"},
+{id:121,title:"雨不绝",body:"鸣雨既过渐细微，映空摇飏如丝飞。阶前短草泥不乱，院里长条风乍稀。舞石旋应将乳子，行云莫自湿仙衣。眼边江舸何匆促，未待安流逆浪归。"},
+{id:122,title:"崔评事弟许相迎不到应虑老夫见泥雨怯出必愆佳期走笔戏简",body:"江阁要宾许马迎，午时起坐自天明。浮云不负青春色，细雨何孤白帝城。身过花间沾湿好，醉于马上往来轻。虚疑皓首冲泥怯，实少银鞍傍险行。"},
+{id:123,title:"即事",body:"天畔群山孤草亭，江中风浪雨冥冥。一双白鱼不受钓，三寸黄甘犹自青。多病马卿无日起，穷途阮籍几时醒。未闻细柳散金甲，肠断秦川流浊泾。"},
+{id:124,title:"舍弟观赴蓝田取妻子到江陵喜寄三首·其一",body:"汝迎妻子达荆州，消息真传解我忧。鸿雁影来连峡内，鹡鸰飞急到沙头。峣关险路今虚远，禹凿寒江正稳流。朱绂即当随彩鹢，青春不假报黄牛。"},
+{id:125,title:"舍弟观赴蓝田取妻子到江陵喜寄三首·其二",body:"马度秦关雪正深，北来肌骨苦寒侵。他乡就我生春色，故国移居见客心。剩欲提携如意舞，喜多行坐白头吟。巡檐索共梅花笑，冷蕊疏枝半不禁。"},
+{id:126,title:"舍弟观赴蓝田取妻子到江陵喜寄三首·其三",body:"庾信罗含俱有宅，春来秋去作谁家。短墙若在从残草，乔木如存可假花。卜筑应同蒋诩径，为园须似邵平瓜。比年病酒开涓滴，弟劝兄酬何怨嗟。"},
+{id:127,title:"七月一日题终明府水楼二首·其一",body:"高栋曾轩已自凉，秋风此日洒衣裳。翛然欲下阴山雪，不去非无汉署香。绝壁过云开锦绣，疏松夹水奏笙簧。看君宜著王乔履，真赐还疑出尚方。"},
+{id:128,title:"七月一日题终明府水楼二首·其二",body:"宓子弹琴邑宰日，终军弃繻英妙时。承家节操尚不泯，为政风流今在兹。可怜宾客尽倾盖，何处老翁来赋诗。楚江巫峡半云雨，清簟疏帘看弈棋。"},
+{id:129,title:"昼梦",body:"二月饶睡昏昏然，不独夜短昼分眠。桃花气暖眼自醉，春渚日落梦相牵。故乡门巷荆棘底，中原君臣豺虎边。安得务农息战斗，普天无吏横索钱。"},
+{id:130,title:"江雨有怀郑典设",body:"春雨闇闇塞峡中，早晚来自楚王宫。乱波分披已打岸，弱云狼籍不禁风。宠光蕙叶与多碧，点注桃花舒小红。谷口子真正忆汝，岸高瀼滑限西东。"},
+{id:131,title:"柏学士茅屋",body:"碧山学士焚银鱼，白马却走身岩居。古人已用三冬足，年少今开万卷馀。晴云满户团倾盖，秋水浮阶溜决渠。富贵必从勤苦得，男儿须读五车书。"},
+{id:132,title:"赤甲",body:"卜居赤甲迁居新，两见巫山楚水春。炙背可以献天子，美芹由来知野人。荆州郑薛寄书近，蜀客郗岑非我邻。笑接郎中评事饮，病从深酌道吾真。"},
+{id:133,title:"晓发公安",body:"北城击柝复欲罢，东方明星亦不迟。邻鸡野哭如昨日，物色生态能几时。舟楫眇然自此去，江湖远适无前期。出门转眄已陈迹，药饵扶吾随所之。"},
+{id:134,title:"简吴郎司法",body:"有客乘舸自忠州，遣骑安置瀼西头。古堂本买藉疏豁，借汝迁居停宴游。云石荧荧高叶曙，风江飒飒乱帆秋。却为姻娅过逢地，许坐曾轩数散愁。"},
+{id:135,title:"覃山人隐居",body:"南极老人自有星，北山移文谁勒铭。徵君已去独松菊，哀壑无光留户庭。予见乱离不得已，子知出处必须经。高车驷马带倾覆，怅望秋天虚翠屏。"},
+{id:136,title:"送李八秘书赴杜相公幕",body:"青帘白舫益州来，巫峡秋涛天地回。石出倒听枫叶下，橹摇背指菊花开。贪趋相府今晨发，恐失佳期后命催。南极一星朝北斗，五云多处是三台。"},
+{id:137,title:"季夏送乡弟韶陪黄门从叔朝谒",body:"令弟尚为苍水使，名家莫出杜陵人。比来相国兼安蜀，归赴朝廷已入秦。舍舟策马论兵地，拖玉腰金报主身。莫度清秋吟蟋蟀，早闻黄阁画麒麟。"},
+{id:138,title:"见王监兵马使说近山有白黑二鹰罗者久取竟未能得王以为毛骨有异他鹰恐腊后春生鶱飞避暖劲翮思秋之甚眇不可见请余赋诗·其一",body:"雪飞玉立尽清秋，不惜奇毛恣远游。在野只教心力破，于人何事网罗求。一生自猎知无敌，百中争能耻下韝。鹏碍九天须却避，兔藏三窟莫深忧。"},
+{id:139,title:"见王监兵马使说近山有白黑二鹰罗者久取竟未能得王以为毛骨有异他鹰恐腊后春生鶱飞避暖劲翮思秋之甚眇不可见请余赋诗·其二",body:"黑鹰不省人间有，度海疑从北极来。正翮抟风超紫塞，立冬几夜宿阳台。虞罗自各虚施巧，春雁同归必见猜。万里寒空祗一日，金眸玉爪不凡才。"},
+{id:140,title:"人日",body:"此日此时人共得，一谈一笑俗相看。尊前柏叶休随酒，胜里金花巧耐寒。佩剑冲星聊暂拔，匣琴流水自须弹。早春重引江湖兴，直道无忧行路难。"},
+{id:141,title:"奉送蜀州柏二别驾将中丞命赴江陵起居卫尚书太夫人因示从弟行军司马佐",body:"中丞问俗画熊频，爱弟传书彩鹢新。迁转五州防禦使，起居八座太夫人。楚宫腊送荆门水，白帝云偷碧海春。报与惠连诗不惜，知吾斑鬓总如银。"},
+{id:142,title:"宇文晁尚书之甥崔彧司业之孙尚书之子重泛郑监前湖",body:"郊扉俗远长幽寂，野水春来更接连。锦席淹留还出浦，葛巾欹侧未回船。尊当霞绮轻初散，棹拂荷珠碎却圆。不但习池归酩酊，君看郑谷去夤缘。"},
+{id:143,title:"多病执热奉怀李尚书",body:"衰年正苦病侵凌，首夏何须气郁蒸。大水淼茫炎海接，奇峰硉兀火云升。思沾道暍黄梅雨，敢望宫恩玉井冰。不是尚书期不顾，山阴野雪兴难乘。"},
+{id:144,title:"江陵节度阳城郡王新楼成王请严侍御判官赋七字句同作",body:"楼上炎天冰雪生，高飞燕雀贺新成。碧窗宿雾濛濛湿，朱栱浮云细细轻。杖钺褰帷瞻具美，投壶散帙有馀清。自公多暇延参佐，江汉风流万古情。"},
+{id:145,title:"又作此奉卫公",body:"西北楼成雄楚都，远开山岳散江湖。二仪清浊还高下，三伏炎蒸定有无。推毂几年唯镇静，曳裾终日盛文儒。白头授简焉能赋，愧似相如为大夫。"},
+{id:146,title:"留别公安太易沙门",body:"隐居欲就庐山远，丽藻初逢休上人。数问舟航留制作，长开箧笥拟心神。沙村白雪仍含冻，江县红梅已放春。先蹋炉峰置兰若，徐飞锡杖出风尘。"},
+{id:147,title:"酬郭十五受判官",body:"才微岁老尚虚名，卧病江湖春复生。药裹关心诗总废，花枝照眼句还成。只同燕石能星陨，自得隋珠觉夜明。乔口橘洲风浪促，系帆何惜片时程。"},
+{id:148,title:"长沙送李十一",body:"与子避地西康州，洞庭相逢十二秋。远愧尚方曾赐履，竟非吾土倦登楼。久存胶漆应难并，一辱泥涂遂晚收。李杜齐名真忝窃，朔云寒菊倍离忧。"},
+{id:149,title:"赠韦七赞善",body:"乡里衣冠不乏贤，杜陵韦曲未央前。尔家最近魁三象，时论同归尺五天。北走关山开雨雪，南游花柳塞云烟。洞庭春色悲公子，虾菜忘归范蠡船。"}
+];
+
+// 精选64首ID (同前)
+const ELITE_IDS = new Set([
+    1,2,3,4,5,8,10,11,12,13,15,16,17,18,19,20,21,22,24,26,27,29,
+    34,35,36,37,38,39,40,41,43,
+    44,45,46,47,48,49,50,51,52,53,54,55,
+    57,58,59,60,61,65,68,69,72,77,78,79,81,
+    89,92,95,96,110,113,146,149
+]);
+
+// --------------------------------------------------------------
+// 状态
+let state = {
+    phase: 'qualify',
+    pool: [],
+    groups: [],
+    groupRankings: [],
+    knockoutRounds: [],
+    currentRound: 0,
+    champion: null,
+    mode: null,
+    manualSelected: new Set(),
+    history: [],
+};
+
+// DOM 引用
+const $ = id => document.getElementById(id);
+const phaseLabel = $('phaseLabel');
+const counterDisplay = $('counterDisplay');
+const qualifyPanel = $('qualifyPanel');
+const groupPanel = $('groupPanel');
+const knockoutPanel = $('knockoutPanel');
+const manualArea = $('manualArea');
+const manualGrid = $('manualGrid');
+const manualCount = $('manualCount');
+const groupContainer = $('groupContainer');
+const knockoutContainer = $('knockoutContainer');
+const championArea = $('championArea');
+const championName = $('championName');
+const modal = $('poemModal');
+const modalTitle = $('modalTitle');
+const modalBody = $('modalBody');
+const undoBtn = $('undoBtn');
+const undoStatus = $('undoStatus');
+const roundIndicator = $('roundIndicator');
+
+function shuffle(arr) { for (let i = arr.length-1; i>0; i--) { const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; } return arr; }
+function getPoem(id) { return POEMS_RAW.find(p => p.id === id); }
+function getPoems(ids) { return ids.map(id => getPoem(id)).filter(Boolean); }
+function getTitle(id) { const p = getPoem(id); return p ? p.title : '未知'; }
+function getBody(id) { const p = getPoem(id); return p ? p.body : ''; }
+function showPoem(id) {
+    const p = getPoem(id);
+    if (!p) return;
+    modalTitle.textContent = p.title;
+    modalBody.textContent = p.body;
+    modal.style.display = 'flex';
+}
+document.getElementById('closeModal').addEventListener('click', () => modal.style.display = 'none');
+modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+
+function updateCounter() {
+    const total = state.pool.length;
+    const label = state.phase === 'qualify' ? '预选' : state.phase === 'group' ? '小组' : '淘汰';
+    counterDisplay.textContent = `${total} 首 · ${label}`;
+}
+function deepCopy(obj) { return JSON.parse(JSON.stringify(obj)); }
+function updateUndoUI() {
+    const count = state.history.length;
+    undoStatus.textContent = `可撤销 ${count} 步`;
+    undoBtn.disabled = (count === 0);
+}
+
+// 预选赛
+function renderManualGrid() {
+    const allIds = POEMS_RAW.map(p => p.id);
+    manualGrid.innerHTML = '';
+    allIds.forEach(id => {
+        const p = getPoem(id);
+        const div = document.createElement('div');
+        div.className = 'card-poem' + (state.manualSelected.has(id) ? ' selected' : '');
+        div.innerHTML = `<div class="title">${p.title}</div>`;
+        div.addEventListener('click', () => {
+            if (state.manualSelected.has(id)) state.manualSelected.delete(id);
+            else if (state.manualSelected.size < 64) state.manualSelected.add(id);
+            renderManualGrid();
+            manualCount.textContent = state.manualSelected.size;
+        });
+        div.addEventListener('dblclick', () => showPoem(id));
+        manualGrid.appendChild(div);
+    });
+    manualCount.textContent = state.manualSelected.size;
+}
+
+function applyAutoMode() {
+    state.mode = 'auto';
+    state.pool = POEMS_RAW.filter(p => ELITE_IDS.has(p.id));
+    state.manualSelected = new Set();
+    qualifyPanel.style.display = 'none';
+    phaseLabel.textContent = '📊 小组赛';
+    updateCounter();
+    initGroups();
+}
+function applyManualMode() {
+    state.mode = 'manual';
+    manualArea.style.display = 'block';
+    renderManualGrid();
+}
+function confirmManualSelection() {
+    if (state.manualSelected.size !== 64) {
+        alert('请恰好选择 64 首诗（当前已选 ' + state.manualSelected.size + ' 首）');
+        return;
+    }
+    state.pool = getPoems([...state.manualSelected]);
+    qualifyPanel.style.display = 'none';
+    phaseLabel.textContent = '📊 小组赛';
+    updateCounter();
+    initGroups();
+}
+function resetManual() {
+    state.manualSelected = new Set();
+    renderManualGrid();
+    manualCount.textContent = '0';
+}
+
+// 小组赛
+function initGroups() {
+    const poems = shuffle([...state.pool]);
+    state.groups = [];
+    state.groupRankings = [];
+    for (let i = 0; i < 16; i++) {
+        const group = poems.slice(i * 4, i * 4 + 4);
+        state.groups.push(group.map(p => p.id));
+        state.groupRankings.push([...group.map(p => p.id)]);
+    }
+    state.phase = 'group';
+    renderGroups();
+    groupPanel.style.display = 'block';
+    knockoutPanel.style.display = 'none';
+    championArea.style.display = 'none';
+    updateGroupProgress();
+}
+function renderGroups() {
+    groupContainer.innerHTML = '';
+    const groupNames = 'ABCDEFGHIJKLMNOP'.split('');
+    state.groups.forEach((g, gi) => {
+        const box = document.createElement('div');
+        box.className = 'group-box';
+        const header = document.createElement('div');
+        header.className = 'group-header';
+        header.innerHTML = `<span>📌 小组 ${groupNames[gi]}</span><span>拖动排序 · 点击诗名查看</span>`;
+        box.appendChild(header);
+        const list = document.createElement('div');
+        list.className = 'rank-list';
+        const ids = state.groupRankings[gi] || g;
+        ids.forEach((id, idx) => {
+            const p = getPoem(id);
+            const item = document.createElement('div');
+            item.className = 'rank-item';
+            item.draggable = true;
+            item.dataset.id = id;
+            item.dataset.idx = idx;
+            item.innerHTML = `<span class="rank-num">${idx+1}</span><span class="rank-name">${p ? p.title : ''}</span>`;
+            item.addEventListener('click', () => showPoem(id));
+            item.addEventListener('dragstart', (e) => {
+                e.dataTransfer.effectAllowed = 'move';
+                e.dataTransfer.setData('text/plain', JSON.stringify({ gi, idx }));
+                item.classList.add('dragging');
+            });
+            item.addEventListener('dragend', (e) => { item.classList.remove('dragging'); });
+            item.addEventListener('dragover', (e) => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; });
+            item.addEventListener('drop', (e) => {
+                e.preventDefault();
+                const raw = e.dataTransfer.getData('text/plain');
+                if (!raw) return;
+                const data = JSON.parse(raw);
+                if (data.gi !== gi) return;
+                const fromIdx = data.idx, toIdx = idx;
+                if (fromIdx === toIdx) return;
+                const arr = state.groupRankings[gi];
+                const [moved] = arr.splice(fromIdx, 1);
+                arr.splice(toIdx, 0, moved);
+                renderGroups();
+                updateGroupProgress();
+            });
+            list.appendChild(item);
+        });
+        box.appendChild(list);
+        groupContainer.appendChild(box);
+    });
+    updateGroupProgress();
+}
+function updateGroupProgress() {
+    const completed = state.groupRankings.filter(arr => arr.length === 4).length;
+    $('groupProgress').textContent = `${completed} / 16 组完成`;
+}
+function confirmGroups() {
+    let valid = true, errorMsg = '';
+    state.groupRankings.forEach((arr, i) => {
+        if (arr.length !== 4) { valid = false; errorMsg += `第 ${i+1} 组只有 ${arr.length} 首诗（需要4首）\n`; }
+    });
+    if (!valid) { alert('小组排序不完整：\n' + errorMsg); return; }
+    const advance = [];
+    state.groupRankings.forEach(arr => { if (arr.length >= 2) advance.push(arr[0], arr[1]); });
+    if (advance.length !== 32) { alert(`晋级数量错误（应为32，实际为 ${advance.length}）`); return; }
+    const advancePoems = getPoems(advance);
+    if (advancePoems.length !== 32) { alert(`晋级诗作缺失`); return; }
+    state.pool = advancePoems;
+    state.phase = 'knockout';
+    phaseLabel.textContent = '🏆 淘汰赛';
+    groupPanel.style.display = 'none';
+    knockoutPanel.style.display = 'block';
+    championArea.style.display = 'none';
+    state.history = [];
+    updateUndoUI();
+    updateCounter();
+    initKnockout();
+}
+
+// 淘汰赛 - 初始化第一轮
+function initKnockout() {
+    const ids = state.pool.map(p => p.id);
+    if (ids.length === 0) {
+        knockoutContainer.innerHTML = '<div class="empty-state">⚠️ 没有诗作进入淘汰赛</div>';
+        return;
+    }
+    const shuffled = shuffle([...ids]);
+    const matches = [];
+    for (let i = 0; i < shuffled.length; i += 2) {
+        if (i + 1 < shuffled.length) {
+            matches.push({ p1: shuffled[i], p2: shuffled[i+1], winner: null });
+        } else {
+            matches.push({ p1: shuffled[i], p2: null, winner: null });
+        }
+    }
+    state.knockoutRounds = [{ matches: matches }];
+    state.currentRound = 0;
+    state.champion = null;
+    renderKnockout();
+}
+
+// 渲染淘汰赛（含“下一轮”按钮）
+function renderKnockout() {
+    knockoutContainer.innerHTML = '';
+    const rounds = state.knockoutRounds;
+    if (!rounds || rounds.length === 0) {
+        knockoutContainer.innerHTML = '<div class="empty-state">暂无对阵</div>';
+        return;
+    }
+
+    const roundNames = ['32强', '16强', '8强', '半决赛', '决赛'];
+    rounds.forEach((r, ri) => {
+        const label = document.createElement('div');
+        label.className = 'bracket-label' + (ri === state.currentRound ? ' current' : '');
+        label.textContent = roundNames[ri] || `第${ri+1}轮`;
+        label.dataset.round = ri;
+        knockoutContainer.appendChild(label);
+
+        r.matches.forEach((m, mi) => {
+            const row = document.createElement('div');
+            row.className = 'match-row';
+            const p1 = m.p1 ? getPoem(m.p1) : null;
+            const p2 = m.p2 ? getPoem(m.p2) : null;
+            const w = m.winner ? getPoem(m.winner) : null;
+            const isDone = (m.winner !== null);
+
+            const idxSpan = document.createElement('span');
+            idxSpan.className = 'match-idx';
+            idxSpan.textContent = `#${mi+1}`;
+            row.appendChild(idxSpan);
+
+            const leftSpan = document.createElement('span');
+            if (p1) {
+                leftSpan.style.cursor = 'pointer';
+                if (isDone && m.winner === p1.id) {
+                    leftSpan.style.color = '#6bc4a0';
+                    leftSpan.style.fontWeight = '600';
+                }
+                leftSpan.textContent = p1.title;
+                leftSpan.onclick = () => showPoem(p1.id);
+            } else {
+                leftSpan.textContent = '轮空';
+                leftSpan.style.color = '#666';
+            }
+            row.appendChild(leftSpan);
+
+            const vsSpan = document.createElement('span');
+            vsSpan.className = 'vs';
+            vsSpan.textContent = 'vs';
+            row.appendChild(vsSpan);
+
+            const rightSpan = document.createElement('span');
+            if (p2) {
+                rightSpan.style.cursor = 'pointer';
+                if (isDone && m.winner === p2.id) {
+                    rightSpan.style.color = '#6bc4a0';
+                    rightSpan.style.fontWeight = '600';
+                }
+                rightSpan.textContent = p2.title;
+                rightSpan.onclick = () => showPoem(p2.id);
+            } else {
+                rightSpan.textContent = '轮空';
+                rightSpan.style.color = '#666';
+            }
+            row.appendChild(rightSpan);
+
+            const statusSpan = document.createElement('span');
+            statusSpan.className = 'match-status' + (isDone ? ' done' : '');
+            if (isDone) {
+                statusSpan.textContent = `🏅 ${w ? w.title : ''}`;
+            } else {
+                statusSpan.textContent = '⏳ 待定';
+                if (p1 && p2) {
+                    const btn1 = document.createElement('button');
+                    btn1.textContent = '← 胜';
+                    btn1.onclick = () => pickWinner(ri, mi, p1.id);
+                    row.appendChild(btn1);
+                    const btn2 = document.createElement('button');
+                    btn2.textContent = '胜 →';
+                    btn2.onclick = () => pickWinner(ri, mi, p2.id);
+                    row.appendChild(btn2);
+                } else if (p1) {
+                    pickWinner(ri, mi, p1.id);
+                }
+            }
+            row.appendChild(statusSpan);
+            knockoutContainer.appendChild(row);
+        });
+    });
+
+    // 更新轮次指示器
+    const names = ['32强', '16强', '8强', '半决赛', '决赛'];
+    if (state.currentRound < names.length) {
+        roundIndicator.textContent = `当前：${names[state.currentRound]}`;
+    } else {
+        roundIndicator.textContent = '🏆 已完赛';
+    }
+
+    // 统计当前轮次完成情况
+    if (state.currentRound < rounds.length) {
+        const current = rounds[state.currentRound];
+        const total = current.matches.length;
+        const done = current.matches.filter(m => m.winner !== null).length;
+        const remain = total - done;
+
+        const statsDiv = document.createElement('div');
+        statsDiv.className = 'progress-stats';
+        statsDiv.innerHTML = `
+            <span class="done">✅ 已完成 ${done}</span> / 
+            <span>${total}</span> 场
+            ${remain > 0 ? `<span class="remain">  ⏳ 剩余 ${remain} 场</span>` : ''}
+        `;
+        knockoutContainer.appendChild(statsDiv);
+
+        if (done === total && total > 0) {
+            const winners = current.matches.map(m => m.winner).filter(id => id !== null);
+            if (winners.length > 1) {
+                // 生成下一轮按钮
+                const nextName = names[state.currentRound + 1] || '下一轮';
+                const btnArea = document.createElement('div');
+                btnArea.className = 'next-round-area';
+                btnArea.innerHTML = `
+                    <div class="hint">✅ 本轮所有比赛已结束</div>
+                    <button class="btn btn-next" onclick="advanceRound()">▶ 进入下一轮 (${nextName})</button>
+                `;
+                knockoutContainer.appendChild(btnArea);
+            } else if (winners.length === 1) {
+                // 冠军
+                const champ = getPoem(winners[0]);
+                if (champ) {
+                    state.champion = champ;
+                    state.phase = 'champion';
+                    phaseLabel.textContent = '👑 冠军诞生';
+                    championArea.style.display = 'block';
+                    championName.textContent = champ.title;
+                    roundIndicator.textContent = '🏆 已完赛';
+                }
+            }
+        }
+    }
+
+    if (state.champion) {
+        championArea.style.display = 'block';
+        championName.textContent = state.champion.title;
+        phaseLabel.textContent = '👑 冠军诞生';
+        roundIndicator.textContent = '🏆 已完赛';
+    }
+
+    updateUndoUI();
+}
+
+// 推进到下一轮（生成下一轮对阵）
+function advanceRound() {
+    const current = state.knockoutRounds[state.currentRound];
+    if (!current) return;
+    const winners = current.matches.map(m => m.winner).filter(id => id !== null);
+    if (winners.length <= 1) {
+        if (winners.length === 1) {
+            const champ = getPoem(winners[0]);
+            if (champ) {
+                state.champion = champ;
+                state.phase = 'champion';
+                phaseLabel.textContent = '👑 冠军诞生';
+                championArea.style.display = 'block';
+                championName.textContent = champ.title;
+                roundIndicator.textContent = '🏆 已完赛';
+                renderKnockout();
+            }
+        }
+        return;
+    }
+    const nextMatches = [];
+    for (let i = 0; i < winners.length; i += 2) {
+        if (i + 1 < winners.length) {
+            nextMatches.push({ p1: winners[i], p2: winners[i+1], winner: null });
+        } else {
+            nextMatches.push({ p1: winners[i], p2: null, winner: null });
+        }
+    }
+    state.knockoutRounds.push({ matches: nextMatches });
+    state.currentRound++;
+    state.champion = null;
+    championArea.style.display = 'none';
+    phaseLabel.textContent = '🏆 淘汰赛';
+    renderKnockout();
+    setTimeout(() => {
+        const el = document.querySelector(`.bracket-label[data-round="${state.currentRound}"]`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 100);
+}
+
+// 选择胜者
+function pickWinner(roundIdx, matchIdx, winnerId) {
+    const round = state.knockoutRounds[roundIdx];
+    if (!round) return;
+    const match = round.matches[matchIdx];
+    if (!match || match.winner) return;
+    state.history.push(deepCopy(state.knockoutRounds));
+    if (match.p1 === winnerId || match.p2 === winnerId) {
+        match.winner = winnerId;
+        renderKnockout();
+    }
+    updateUndoUI();
+}
+
+// 撤销
+function undo() {
+    if (state.history.length === 0) { alert('没有可撤销的操作'); return; }
+    const prev = state.history.pop();
+    state.knockoutRounds = prev;
+    state.champion = null;
+    state.phase = 'knockout';
+    phaseLabel.textContent = '🏆 淘汰赛';
+    championArea.style.display = 'none';
+    let roundIdx = 0;
+    while (roundIdx < state.knockoutRounds.length) {
+        const r = state.knockoutRounds[roundIdx];
+        const allDone = r.matches.every(m => m.winner !== null);
+        if (!allDone) break;
+        roundIdx++;
+    }
+    if (roundIdx >= state.knockoutRounds.length) roundIdx = state.knockoutRounds.length - 1;
+    state.currentRound = Math.min(roundIdx, state.knockoutRounds.length - 1);
+    renderKnockout();
+    updateUndoUI();
+}
+
+// 重置
+function resetAll() {
+    state.phase = 'qualify';
+    state.pool = [];
+    state.groups = [];
+    state.groupRankings = [];
+    state.knockoutRounds = [];
+    state.currentRound = 0;
+    state.champion = null;
+    state.mode = null;
+    state.manualSelected = new Set();
+    state.history = [];
+    qualifyPanel.style.display = 'block';
+    groupPanel.style.display = 'none';
+    knockoutPanel.style.display = 'none';
+    championArea.style.display = 'none';
+    manualArea.style.display = 'none';
+    phaseLabel.textContent = '🏁 预选赛';
+    updateCounter();
+    renderManualGrid();
+    manualCount.textContent = '0';
+    updateUndoUI();
+}
+
+// 事件绑定
+$('modeAuto').addEventListener('click', applyAutoMode);
+$('modeManual').addEventListener('click', () => { qualifyPanel.style.display = 'block'; manualArea.style.display = 'block'; renderManualGrid(); state.mode = 'manual'; });
+$('confirmManual').addEventListener('click', confirmManualSelection);
+$('resetManual').addEventListener('click', resetManual);
+$('confirmGroups').addEventListener('click', confirmGroups);
+$('resetAll').addEventListener('click', resetAll);
+$('undoBtn').addEventListener('click', undo);
+
+resetAll();
+window.showPoem = showPoem;
+window.pickWinner = pickWinner;
+window.advanceRound = advanceRound;
+</script>
+</body>
+</html>
